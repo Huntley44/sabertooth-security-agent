@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  node:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_PORT=3000
+      - PYTHON_API=http://python:5000
+      - ENVIRONMENT=development
+    depends_on:
+      - python
+    networks:
+      - sabertooth
+
+  python:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - PYTHON_PORT=5000
+      - FLASK_APP=python_agent/app.py
+      - FLASK_ENV=development
+    networks:
+      - sabertooth
+
+networks:
+  sabertooth:
+    driver: bridge

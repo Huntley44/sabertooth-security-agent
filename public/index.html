@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabertooth Security Agent - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🦂 Sabertooth Security Agent</h1>
+                <p>Automated Contract Discovery & Security Operations</p>
+            </div>
+            <div class="status-indicator">
+                <span id="connection-status" class="status-dot"></span>
+                <span id="status-text">Connecting...</span>
+            </div>
+        </header>
+
+        <!-- Dashboard Stats -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-value" id="total-contracts">0</div>
+                <div class="stat-label">Total Contracts</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="pending-contracts">0</div>
+                <div class="stat-label">Pending Review</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="approved-contracts">0</div>
+                <div class="stat-label">Approved</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="total-earnings">$0</div>
+                <div class="stat-label">Est. Earnings</div>
+            </div>
+        </section>
+
+        <!-- Contracts List -->
+        <section class="contracts-section">
+            <h2>📋 Available Contracts</h2>
+            <div class="filters">
+                <input type="text" id="search-filter" placeholder="Search contracts...">
+                <select id="platform-filter">
+                    <option value="">All Platforms</option>
+                    <option value="upwork">Upwork</option>
+                    <option value="fiverr">Fiverr</option>
+                    <option value="hackerone">HackerOne</option>
+                </select>
+                <select id="status-filter">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
+
+            <div class="contracts-grid" id="contracts-container">
+                <div class="loading">Loading contracts...</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contract Detail Modal -->
+    <div id="contract-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">Contract Details</h2>
+            <div id="modal-body"></div>
+            <div class="modal-actions">
+                <button id="approve-btn" class="btn btn-success">Approve</button>
+                <button id="reject-btn" class="btn btn-danger">Reject</button>
+                <button id="close-modal-btn" class="btn btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
